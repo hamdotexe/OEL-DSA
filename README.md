@@ -15,6 +15,7 @@ This Library Management System is designed to handle all aspects of library oper
 - **Transaction History**: Complete audit trail with timestamps and user information
 - **Search Capabilities**: Find books by Title, Author, or ISBN; find users by ID or Name
 - **Sorting**: Arrange books alphabetically by Title or Author using QuickSort
+- **?? File Persistence**: Automatic save/load of all data between sessions
 
 ### Technical Highlights
 - **C++14 Compatible**: Uses modern C++ features while maintaining C++14 compatibility
@@ -24,6 +25,7 @@ This Library Management System is designed to handle all aspects of library oper
   - `std::vector` for transaction history (chronological ordering)
 - **QuickSort Algorithm**: O(n log n) sorting with case-insensitive comparison
 - **User-Friendly CLI**: Intuitive menu-driven interface with clear feedback
+- **?? Binary File I/O**: Efficient data persistence using binary serialization
 
 ## ??? Project Structure
 
@@ -53,17 +55,44 @@ OEL DSA/
 3. Run the executable
 
 ### First Run
-When you first run the program, you'll be prompted:
+When you first run the program, the system will check for existing data files:
+
+**Scenario 1: First Time (No Saved Data)**
 ```
+Welcome to Library Management System!
+
+Checking for existing data...
+No previous data found. Starting fresh.
 Would you like to load sample data? (1=Yes, 0=No):
 ```
 
-**Recommended**: Select `1` to load sample data for easy testing and exploration.
+**Scenario 2: Returning User (Saved Data Found)**
+```
+Welcome to Library Management System!
+
+Checking for existing data...
+Data loaded successfully!
+Loaded 5 books, 3 users, and 12 transactions.
+```
+
+**Recommended**: Select `1` to load sample data for easy testing (first time only).
 
 Sample data includes:
 - 5 books (classic literature)
 - 3 registered users
 
+### Data Persistence
+
+**?? NEW: Automatic File Saving**
+- Data automatically saved when you exit (Option 0)
+- Data automatically loaded when you start
+- Manual save available (Option 11)
+- Three data files created:
+  - `library_books.dat` - Book information
+  - `library_users.dat` - User information
+  - `library_transactions.dat` - Transaction history
+
+**See `FILE_PERSISTENCE_GUIDE.md` for complete details.**
 ## ?? Usage Guide
 
 ### Main Menu Options
@@ -82,7 +111,8 @@ Sample data includes:
 8.  View Transaction History
 9.  Display All Books
 10. Display All Users
-0.  Exit
+11. Save Data                ?? NEW
+0.  Exit (Auto-saves)
 ========================================
 ```
 
@@ -227,12 +257,13 @@ Run tests manually using the scenarios in `TEST_CASES.md`.
 ## ?? Future Enhancements
 
 High-priority improvements for future versions:
-1. File persistence (save/load library state)
-2. Due date management and late fees
-3. Enhanced search with multiple criteria
-4. User borrowing limits
-5. Book categories and genres
-6. Statistical reporting
+1. Due date management and late fees
+2. Enhanced search with multiple criteria
+3. User borrowing limits
+4. Book categories and genres
+5. Statistical reporting
+6. Integration with external library systems
+7. Online access and mobile interface
 
 See `REFLECTION_AND_ANALYSIS.md` for detailed enhancement roadmap.
 

@@ -139,6 +139,8 @@
     <None Include="ARCHITECTURE.md" />
     <None Include="DELIVERABLES_SUMMARY.md" />
     <None Include="FILE_INDEX.md" />
+    <None Include="FILE_PERSISTENCE_GUIDE.md" />
+    <None Include="FILE_PERSISTENCE_SUMMARY.md" />
     <None Include="PRESENTATION_GUIDE.md" />
     <None Include="QUICK_START.md" />
     <None Include="README.md" />

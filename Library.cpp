@@ -2,6 +2,7 @@
 #include <iostream>
 #include <algorithm>
 #include <cctype>
+#include <fstream>
 
 Library::Library() {}
 
@@ -270,4 +271,96 @@ void Library::displayUserTransactionHistory(int userID) {
     if (!found) {
         std::cout << "No transactions found for this user.\n";
     }
+}
+
+bool Library::saveToFile() {
+    std::ofstream booksFile("library_books.dat", std::ios::binary);
+    if (!booksFile) {
+        std::cerr << "Error: Unable to save books data!\n";
+        return false;
+    }
+    
+    size_t bookCount = books.size();
+    booksFile.write(reinterpret_cast<const char*>(&bookCount), sizeof(bookCount));
+    for (const auto& book : books) {
+        book.saveToFile(booksFile);
+    }
+    booksFile.close();
+    
+    std::ofstream usersFile("library_users.dat", std::ios::binary);
+    if (!usersFile) {
+        std::cerr << "Error: Unable to save users data!\n";
+        return false;
+    }
+    
+    size_t userCount = users.size();
+    usersFile.write(reinterpret_cast<const char*>(&userCount), sizeof(userCount));
+    for (const auto& pair : users) {
+        pair.second.saveToFile(usersFile);
+    }
+    usersFile.close();
+    
+    std::ofstream transFile("library_transactions.dat", std::ios::binary);
+    if (!transFile) {
+        std::cerr << "Error: Unable to save transactions data!\n";
+        return false;
+    }
+    
+    size_t transCount = transactionHistory.size();
+    transFile.write(reinterpret_cast<const char*>(&transCount), sizeof(transCount));
+    for (const auto& transaction : transactionHistory) {
+        transaction.saveToFile(transFile);
+    }
+    transFile.close();
+    
+    std::cout << "Data saved successfully!\n";
+    return true;
+}
+
+bool Library::loadFromFile() {
+    std::ifstream booksFile("library_books.dat", std::ios::binary);
+    if (!booksFile) {
+        return false;
+    }
+    
+    books.clear();
+    size_t bookCount;
+    booksFile.read(reinterpret_cast<char*>(&bookCount), sizeof(bookCount));
+    for (size_t i = 0; i < bookCount; ++i) {
+        books.push_back(Book::loadFromFile(booksFile));
+    }
+    booksFile.close();
+    
+    std::ifstream usersFile("library_users.dat", std::ios::binary);
+    if (!usersFile) {
+        return false;
+    }
+    
+    users.clear();
+    size_t userCount;
+    usersFile.read(reinterpret_cast<char*>(&userCount), sizeof(userCount));
+    for (size_t i = 0; i < userCount; ++i) {
+        User user = User::loadFromFile(usersFile);
+        users[user.getID()] = user;
+    }
+    usersFile.close();
+    
+    std::ifstream transFile("library_transactions.dat", std::ios::binary);
+    if (!transFile) {
+        return false;
+    }
+    
+    transactionHistory.clear();
+    size_t transCount;
+    transFile.read(reinterpret_cast<char*>(&transCount), sizeof(transCount));
+    for (size_t i = 0; i < transCount; ++i) {
+        transactionHistory.push_back(Transaction::loadFromFile(transFile));
+    }
+    transFile.close();
+    
+    std::cout << "Data loaded successfully!\n";
+    std::cout << "Loaded " << books.size() << " books, " 
+              << users.size() << " users, and " 
+              << transactionHistory.size() << " transactions.\n";
+    return true;
 }

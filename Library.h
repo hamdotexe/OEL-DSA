@@ -3,6 +3,7 @@
 
 #include <vector>
 #include <unordered_map>
+#include <string>
 #include "Book.h"
 #include "User.h"
 #include "Transaction.h"
@@ -42,6 +43,9 @@ public:
     void displayAllUsers();
     void displayTransactionHistory();
     void displayUserTransactionHistory(int userID);
+    
+    bool saveToFile();
+    bool loadFromFile();
 };
 
 #endif

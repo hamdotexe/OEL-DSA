@@ -22,6 +22,7 @@ void displayMainMenu() {
     std::cout << "8.  View Transaction History\n";
     std::cout << "9.  Display All Books\n";
     std::cout << "10. Display All Users\n";
+    std::cout << "11. Save Data\n";
     std::cout << "0.  Exit\n";
     std::cout << "========================================\n";
     std::cout << "Enter your choice: ";
@@ -267,12 +268,19 @@ int main() {
     bool running = true;
     
     std::cout << "Welcome to Library Management System!\n";
-    std::cout << "Would you like to load sample data? (1=Yes, 0=No): ";
-    std::cin >> choice;
-    clearInputBuffer();
+    std::cout << "\nChecking for existing data...\n";
     
-    if (choice == 1) {
-        initializeSampleData(library);
+    if (library.loadFromFile()) {
+        std::cout << "Previous data loaded successfully!\n";
+    } else {
+        std::cout << "No previous data found. Starting fresh.\n";
+        std::cout << "Would you like to load sample data? (1=Yes, 0=No): ";
+        std::cin >> choice;
+        clearInputBuffer();
+        
+        if (choice == 1) {
+            initializeSampleData(library);
+        }
     }
     
     while (running) {
@@ -311,8 +319,18 @@ int main() {
             case 10:
                 library.displayAllUsers();
                 break;
+            case 11:
+                std::cout << "\nSaving data...\n";
+                library.saveToFile();
+                break;
             case 0:
-                std::cout << "\nThank you for using Library Management System!\n";
+                std::cout << "\nSaving data...\n";
+                if (library.saveToFile()) {
+                    std::cout << "Data saved successfully!\n";
+                } else {
+                    std::cout << "Warning: Failed to save some data!\n";
+                }
+                std::cout << "Thank you for using Library Management System!\n";
                 running = false;
                 break;
             default:

@@ -2,6 +2,7 @@
 #define USER_H
 
 #include <string>
+#include <fstream>
 
 class User {
 private:
@@ -18,6 +19,9 @@ public:
     std::string getContact() const;
     
     void display() const;
+    
+    void saveToFile(std::ofstream& outFile) const;
+    static User loadFromFile(std::ifstream& inFile);
 };
 
 #endif

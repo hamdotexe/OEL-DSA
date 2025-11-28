@@ -29,6 +29,9 @@
 - ? Command-line interface with menu navigation
 - ? Sample data initialization
 - ? Input validation and error handling
+- ? ?? **File Persistence** - Automatic save/load between sessions
+- ? ?? **Binary File I/O** - Efficient data storage
+- ? ?? **Manual Save Option** - Save data anytime
 
 **Build Status**: ? Compiles successfully with no errors
 
